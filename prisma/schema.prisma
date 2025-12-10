@@ -1,0 +1,40 @@
+
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+      provider = "postgresql"
+    
+}
+
+model User {
+  id         String   @id @default(cuid())
+  email      String   @unique
+  firstName  String?
+  lastName   String?
+  imageUrl   String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model LoanProduct {
+    id          String   @id @default(cuid())
+  name        String
+  bank        String
+  type        String
+  rate_apr    Float
+  min_income  Int
+  min_credit_score Int
+  tenure_min_months Int
+  tenure_max_months Int
+  prepayment_allowed Boolean
+  disbursal_speed String
+  docs_level  String
+  summary     String
+  features    String[]
+  createdAt   DateTime @default(now())
+
+}
+
